@@ -5,14 +5,14 @@ import { Briefcase } from "lucide-react"
 
 const experiences = [
   {
-    role: "Software Engineer",
+    role: "Software Engineer (Squad Lead)",
     company: "Kiatnakin Phatra Securities PCL",
     duration: "Sep 2024 – Present",
     highlights: [
-      "Developing internal APIs with validation, retry, and structured error handling for onboarding & profile services.",
-      "Built standardized internal error code framework for structured debugging and traceability.",
-      "Contributed to reusable Go library including logger, validator, retry handler, and middleware.",
-      "Mentoring team, increasing test coverage, and improving internal dev tooling."
+      "Leading a customer domain squad responsible for developing and maintaining backend services for investment platforms.",
+      "Designed scalable system architecture and authored RFCs for new features and improvements.",
+      "Contributed to reusable Go library accelerating development and ensuring consistency across services.",
+      "Mentoring team, fostering a culture of code quality and best practices.",
     ],
     technologies: ["Go", "MySQL", "RabbitMQ"]
   },

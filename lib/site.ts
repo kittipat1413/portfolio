@@ -121,7 +121,7 @@ export const jobs: Job[] = [
     end: 2020 + 6 / 12,
     summary: "I connected devices to the cloud, from embedded software up to the backend APIs.",
     points: [
-      "Wrote embedded Linux drivers for I2C, SPI and serial devices, including Modbus RTU over RS485.",
+      "Wrote embedded software and device drivers for I2C, SPI and serial devices, including Modbus RTU over RS485.",
       "Built IoT services over MQTT, CoAP and HTTP for enterprise clients.",
     ],
     tech: ["C", "C++", "MQTT", "CoAP", "Node-RED"],

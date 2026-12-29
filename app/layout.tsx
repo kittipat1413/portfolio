@@ -1,29 +1,37 @@
-import './globals.css';
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Navbar } from '@/components/navbar';
-import { Footer } from '@/components/footer';
-import { Toaster } from '@/components/ui/toaster';
+import "./globals.css"
+import type { Metadata } from "next"
+import { Inter } from "next/font/google"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { openGraph } from "@/lib/metadata"
+import { site } from "@/lib/site"
 
-const inter = Inter({ subsets: ['latin'] });
+// Only downloaded on devices without San Francisco.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", preload: false })
 
 export const metadata: Metadata = {
-  title: 'Kittipat.Po - Portfolio',
-  description: 'Kittipat Poonyakariyakorn is a backend-focused software engineer with a passion for system design, scalable APIs, and developer tooling. Explore curated projects, skills, and open-source work.',
-};
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph,
+  twitter: { card: "summary_large_image" },
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="relative min-h-screen">
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-background focus:px-5 focus:py-3"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

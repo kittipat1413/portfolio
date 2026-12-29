@@ -5,100 +5,246 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.75rem;
+    --foreground: 240 3% 12%;
+    --card: 240 11% 96%;
+    --primary: 211 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 240 6% 91%;
+    --muted-foreground: 240 2% 40%;
+    --destructive: 354 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 84%;
+    --input: 240 4% 70%;
+    --ring: 211 100% 42%;
+    /* The second person in the seat demo. */
+    --user-b: 19 92% 42%;
+    --user-b-foreground: 0 0% 100%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 0 0% 0%;
+    --foreground: 240 6% 96%;
+    --card: 240 3% 11%;
+    --primary: 210 100% 62%;
+    --primary-foreground: 0 0% 0%;
+    --muted: 240 2% 20%;
+    --muted-foreground: 240 3% 66%;
+    --destructive: 3 100% 69%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 240 2% 24%;
+    --input: 240 2% 40%;
+    --ring: 210 100% 62%;
+    --user-b: 24 100% 60%;
+    --user-b-foreground: 0 0% 0%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-[1.0625rem] leading-relaxed text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold;
+    letter-spacing: -0.022em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-ring;
   }
 }
 
-.animate-gradient {
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
-  50% {
-    background-position: 100% 50%;
+
+  .display {
+    font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.03;
   }
-  100% {
-    background-position: 0% 50%;
+
+  .headline {
+    font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.5rem);
+    letter-spacing: -0.03em;
+  }
+
+  .tile {
+    @apply relative overflow-hidden rounded-[1.75rem] bg-card;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-6 font-medium leading-tight transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .btn-soft {
+    @apply bg-foreground/10 text-foreground hover:bg-foreground/[0.16];
+  }
+
+  .text-link {
+    @apply font-medium text-primary underline-offset-4 hover:underline;
+  }
+
+  /* Phone */
+  .phone {
+    border-radius: 2.9rem;
+    padding: 0.55rem;
+    background: linear-gradient(135deg, #7d7f85, #2a2b2e 22%, #17181a 60%, #56585d);
+    box-shadow: 0 2.2rem 3.5rem -1.4rem rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+  .phone-screen {
+    @apply relative flex flex-col overflow-hidden;
+    border-radius: 2.4rem;
+    background: #fff;
+    color: #1d1d1f;
+    /* The screen is always light, so user colors must not follow the site theme. */
+    --primary: 211 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --user-b: 19 92% 42%;
+    --user-b-foreground: 0 0% 100%;
+  }
+  .phone-screen::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.6rem;
+    width: 30%;
+    height: 1.35rem;
+    border-radius: 1rem;
+    background: #0b0b0c;
+    transform: translateX(-50%);
+  }
+  .phone-small {
+    border-radius: 1.75rem;
+    padding: 0.35rem;
+  }
+  .phone-small .phone-screen {
+    border-radius: 1.42rem;
+  }
+  .phone-small .phone-screen::before {
+    top: 0.4rem;
+    height: 0.85rem;
+  }
+
+  /* A packet of data moving along a wire in the hardware diagrams. */
+  .wire {
+    @apply relative overflow-hidden rounded-full bg-foreground/20;
+  }
+  .wire::after {
+    content: "";
+    @apply absolute rounded-full bg-primary;
+    width: 1.5rem;
+    height: 100%;
+    animation: packet-x 2.4s linear infinite;
+  }
+  @media (max-width: 1023px) {
+    .wire::after {
+      width: 100%;
+      height: 1.25rem;
+      animation-name: packet-y;
+    }
   }
 }
 
-.bg-grid-pattern {
-  background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+@keyframes packet-x {
+  from {
+    left: -1.5rem;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes packet-y {
+  from {
+    top: -1.25rem;
+  }
+  to {
+    top: 100%;
+  }
 }
 
-/* Line clamp utilities */
-.line-clamp-2 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Scroll effects run in CSS. Browsers without support show the finished state. */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.2;
+        transform: translateY(3.5rem) scale(0.97);
+      }
+    }
+  }
 }
 
-.line-clamp-3 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }
 
-.line-clamp-4 {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+@media (max-width: 767px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+}
+
+/* Two phones have to fit next to each other on a real phone. */
+@media (max-width: 639px) {
+  .demo-phone.phone {
+    border-radius: 1.75rem;
+    padding: 0.3rem;
+    width: 100%;
+  }
+  .demo-phone .phone-screen {
+    border-radius: 1.5rem;
+    padding: 1.9rem 0.45rem 0.5rem;
+  }
+  .demo-phone .phone-screen::before {
+    top: 0.45rem;
+    height: 0.95rem;
+  }
+  .demo-phone .phone-screen .gap-1\.5 {
+    gap: 0.25rem;
+  }
+}
+@media (min-width: 640px) {
+  .demo-phone {
+    width: 100%;
+    max-width: 18rem;
+  }
 }

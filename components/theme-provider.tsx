@@ -1,9 +1,7 @@
 "use client"
 
-import * as React from "react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
-import { type ThemeProviderProps } from "next-themes/dist/types"
-
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
-}
+/**
+ * Looks redundant, but the layout must not import next-themes directly: it would get its own copy
+ * of the library, and the theme button in the navbar would stop working.
+ */
+export { ThemeProvider } from "next-themes"

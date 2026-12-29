@@ -40,11 +40,11 @@ export function ThermalPerson({ className, tall }: { className?: string; tall?: 
         <ellipse cx="200" cy="146" rx="9" ry="14" fill="#ffb52e" />
       </g>
       <g fill="none" stroke="#fff">
-          {Array.from({ length: 8 }, (_, i) => (
-            <rect key={i} x={88 + i * 28} y="34" width="28" height="180" strokeOpacity=".32" />
-          ))}
-          <rect x="200" y="34" width="28" height="180" strokeWidth="3" />
-        </g>
+        {Array.from({ length: 8 }, (_, i) => (
+          <rect key={i} x={88 + i * 28} y="34" width="28" height="180" strokeOpacity=".32" />
+        ))}
+        <rect x="200" y="34" width="28" height="180" strokeWidth="3" />
+      </g>
     </svg>
   )
 }

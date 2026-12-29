@@ -1,11 +1,11 @@
-import type { Metadata } from "next"
 import { ProjectTiles } from "@/components/project-tiles"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Backend systems in Go and hardware projects by Kittipat, with demos you can play.",
-  alternates: { canonical: "/projects" },
-}
+export const metadata = pageMetadata(
+  "/projects",
+  "Projects",
+  "Backend systems in Go and hardware projects by Kittipat, with demos you can play."
+)
 
 export default function ProjectsPage() {
   return (

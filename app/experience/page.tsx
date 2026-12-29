@@ -1,12 +1,12 @@
-import type { Metadata } from "next"
 import { Timeline } from "@/components/timeline"
+import { pageMetadata } from "@/lib/metadata"
 import { education, jobs } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description: "Work experience and education of Kittipat Poonyakariyakorn, lead engineer in Bangkok.",
-  alternates: { canonical: "/experience" },
-}
+export const metadata = pageMetadata(
+  "/experience",
+  "Experience",
+  "Work experience and education of Kittipat Poonyakariyakorn, lead engineer in Bangkok."
+)
 
 export default function ExperiencePage() {
   return (

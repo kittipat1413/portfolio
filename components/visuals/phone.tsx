@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
 import { ROWS, SEATS_PER_ROW, isHeld, type DemoState, type Seat, type SessionId } from "@/lib/seat-demo"
+import type { PhoneStatus } from "@/lib/seat-status"
 
 export const userColor: Record<SessionId, string> = {
   A: "bg-primary text-primary-foreground",
@@ -18,7 +19,7 @@ export function SeatPhone({
 }: {
   user: SessionId
   state: DemoState
-  status: { title: string; detail: string; tone: "idle" | "busy" | "won" | "lost" }
+  status: PhoneStatus
   small?: boolean
   asking?: string
   onPick?: (id: string) => void

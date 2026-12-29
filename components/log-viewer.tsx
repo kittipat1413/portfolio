@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Segmented } from "@/components/segmented"
 import { cn } from "@/lib/utils"
 
 type Field = { key: string; value: string; yours?: boolean }
@@ -67,22 +68,13 @@ export function LogViewer() {
   return (
     <div className="tile px-4 pb-4 pt-5 sm:px-8 sm:pb-8 sm:pt-8">
       <div className="flex justify-center">
-        <div role="group" aria-label="Log level" className="flex gap-1 rounded-full bg-foreground/10 p-1">
-          {logs.map((l, i) => (
-            <button
-              key={l.tab}
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => setActive(i)}
-              className={cn(
-                "min-h-[2.5rem] rounded-full px-6 text-[0.9375rem] font-medium transition-colors",
-                i === active ? "bg-background shadow-sm" : "hover:text-foreground/70"
-              )}
-            >
-              {l.tab}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label="Log level"
+          options={logs.map((l) => l.tab)}
+          active={active}
+          onChange={setActive}
+          buttonClassName="px-6"
+        />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

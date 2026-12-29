@@ -1,16 +1,12 @@
-import type { Metadata } from "next"
 import { ModbusBuilder } from "@/components/modbus-builder"
 import { Chain, Code, ProjectPage, Section } from "@/components/project-page"
 import { Esp8266, Platform, PowerMeter, Transceiver } from "@/components/visuals/hardware"
+import { pageMetadata } from "@/lib/metadata"
 import { repo } from "@/lib/site"
 
 const intro = "Industrial meters talk over a pair of wires. This C++ library lets a small Wi-Fi board ask them questions."
 
-export const metadata: Metadata = {
-  title: "ESP8266 Modbus",
-  description: intro,
-  alternates: { canonical: "/projects/esp8266-modbus" },
-}
+export const metadata = pageMetadata("/projects/esp8266-modbus", "ESP8266 Modbus", intro)
 
 export default function ModbusPage() {
   return (

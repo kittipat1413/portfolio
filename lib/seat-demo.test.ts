@@ -2,7 +2,6 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import {
   LOCK_TTL_MS,
-  MAX_TICKS,
   advance,
   createState,
   formatCountdown,
@@ -15,10 +14,13 @@ import {
   type SessionId,
 } from "./seat-demo.ts"
 
+/** The longest race: the second user waits for the first one's transaction. */
+const MAX_STEPS = 6
+
 function race(state: DemoState, seatId: string, order: SessionId[] = ["A", "B"]) {
   let next = startRace(state, seatId, order)
   for (let i = 0; isRacing(next); i++) {
-    assert.ok(i < MAX_TICKS, "a race must finish within MAX_TICKS")
+    assert.ok(i < MAX_STEPS, "a race must finish within MAX_STEPS")
     next = advance(next)
   }
   return next
@@ -41,9 +43,7 @@ test("the loser is stopped at Redis and never reaches the database", () => {
 test("with Redis down, the row lock still lets only one user through", () => {
   const s = race(setRedis(createState(), false), "A5")
   assert.deepEqual(outcomes(s), { A: "reserved", B: "locked" })
-  const row = stepsOf(s, "B").find((x) => x.key === "row")!
-  assert.ok(row.end > row.start, "the second user should visibly wait")
-  assert.equal(s.tick, MAX_TICKS)
+  assert.equal(stepsOf(s, "B").find((x) => x.key === "row")?.detail, "Got the row after waiting")
 })
 
 test("a booked seat is refused by the database and its Redis lock is released", () => {

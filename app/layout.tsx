@@ -4,6 +4,7 @@ import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { openGraph } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
 // Only downloaded on devices without San Francisco.
@@ -13,11 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: site.title }],
-  },
+  openGraph,
   twitter: { card: "summary_large_image" },
 }
 

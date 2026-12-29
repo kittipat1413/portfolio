@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Segmented } from "@/components/segmented"
 
 const guide = (name: string) => `https://github.com/kittipat1413/ticket-reservation/blob/main/docs/${name}.md`
 
@@ -54,22 +54,13 @@ export function TraceViewer() {
   return (
     <div className="tile px-4 pb-6 pt-5 sm:px-8 sm:pb-9 sm:pt-8">
       <div className="flex justify-center">
-        <div role="group" aria-label="Tracing tool" className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-foreground/10 p-1">
-          {views.map((v, i) => (
-            <button
-              key={v.tab}
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => setActive(i)}
-              className={cn(
-                "min-h-[2.5rem] whitespace-nowrap rounded-full px-4 text-[0.9375rem] font-medium transition-colors sm:px-5",
-                i === active ? "bg-background shadow-sm" : "hover:text-foreground/70"
-              )}
-            >
-              {v.tab}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          label="Tracing tool"
+          options={views.map((v) => v.tab)}
+          active={active}
+          onChange={setActive}
+          buttonClassName="sm:px-5"
+        />
       </div>
       <p aria-live="polite" className="mx-auto mt-6 min-h-[5.5rem] max-w-2xl text-center text-lg leading-snug sm:min-h-[3.5rem]">
         {view.text}{" "}

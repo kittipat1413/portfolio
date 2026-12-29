@@ -1,15 +1,11 @@
-import type { Metadata } from "next"
 import { EngagementExplorer } from "@/components/engagement-explorer"
 import { ProjectPage, Section } from "@/components/project-page"
+import { pageMetadata } from "@/lib/metadata"
 import { repo } from "@/lib/site"
 
 const intro = "A dashboard that compares four platforms, so you can see when people engage and what they engage with."
 
-export const metadata: Metadata = {
-  title: "Social Media Analytics",
-  description: intro,
-  alternates: { canonical: "/projects/social-media-analytics" },
-}
+export const metadata = pageMetadata("/projects/social-media-analytics", "Social Media Analytics", intro)
 
 /** Averages per post from datasets/df_ig_img_video.csv. */
 const formats = [

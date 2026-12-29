@@ -18,6 +18,6 @@ test("large registers use both bytes", () => {
 test("the correction lands within half a degree of the thermometer", () => {
   for (const r of readings) {
     const error = Math.abs(bodyTemperature(r.face, r.room) - r.real)
-    assert.ok(error <= 0.6, `${JSON.stringify(r)} is off by ${error.toFixed(2)}`)
+    assert.ok(error <= 0.5, `${JSON.stringify(r)} is off by ${error.toFixed(2)}`)
   }
 })

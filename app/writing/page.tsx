@@ -1,15 +1,15 @@
-import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
 import { SiDevdotto, SiMedium } from "react-icons/si"
 import { FeaturedPosts } from "@/components/featured-posts"
 import { RecentPosts } from "@/components/recent-posts"
+import { pageMetadata } from "@/lib/metadata"
 import { links, postTopics } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description: "Articles by Kittipat about Go, cloud and security, in English and Thai.",
-  alternates: { canonical: "/writing" },
-}
+export const metadata = pageMetadata(
+  "/writing",
+  "Writing",
+  "Articles by Kittipat about Go, cloud and security, in English and Thai."
+)
 
 export default function WritingPage() {
   return (

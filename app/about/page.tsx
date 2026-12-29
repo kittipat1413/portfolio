@@ -1,14 +1,14 @@
-import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Certificates } from "@/components/certificates"
+import { pageMetadata } from "@/lib/metadata"
 import { skills } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Kittipat is a lead engineer in Bangkok who designs backend systems in Go for investments, payments and healthcare, and leads a squad.",
-  alternates: { canonical: "/about" },
-}
+export const metadata = pageMetadata(
+  "/about",
+  "About",
+  "Kittipat is a lead engineer in Bangkok who designs backend systems in Go for investments, payments and healthcare, and leads a squad."
+)
 
 /** I started in July 2018. */
 const years = Math.floor((Date.now() - Date.UTC(2018, 6)) / (365.25 * 24 * 60 * 60 * 1000))

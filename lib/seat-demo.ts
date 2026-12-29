@@ -10,10 +10,10 @@
  */
 
 export type SessionId = "A" | "B"
-export type SeatStatus = "available" | "pending" | "booked"
+type SeatStatus = "available" | "pending" | "booked"
 export type StepKey = "redis" | "row" | "check" | "write" | "finish"
-export type StepStatus = "ok" | "rejected" | "waiting" | "skipped"
-export type Outcome = "reserved" | "locked" | "booked"
+type StepStatus = "ok" | "rejected" | "waiting" | "skipped"
+type Outcome = "reserved" | "locked" | "booked"
 
 export interface Seat {
   id: string
@@ -22,16 +22,13 @@ export interface Seat {
   lockedUntil: number | null
 }
 
-export interface Step {
+interface Step {
   key: StepKey
   status: StepStatus
   detail: string
-  /** First and last tick this step was active, both inclusive. */
-  start: number
-  end: number
 }
 
-export interface SeatRequest {
+interface SeatRequest {
   session: SessionId
   seatId: string
   next: StepKey | null
@@ -43,7 +40,6 @@ export interface SeatRequest {
 export interface DemoState {
   /** Simulated clock, in milliseconds. */
   now: number
-  tick: number
   redisUp: boolean
   seats: Record<string, Seat>
   redisLocks: Record<string, { session: SessionId; expiresAt: number }>
@@ -53,9 +49,6 @@ export interface DemoState {
 
 /** Same default as SEAT_LOCK_TTL in the real service. */
 export const LOCK_TTL_MS = 300_000
-
-/** The longest race: the second user waits for the first one's transaction. */
-export const MAX_TICKS = 6
 
 export const ROWS = ["A", "B", "C", "D"] as const
 export const SEATS_PER_ROW = 8
@@ -74,7 +67,7 @@ export function createState(): DemoState {
       }
     }
   }
-  return { now: 0, tick: 0, redisUp: true, seats, redisLocks: {}, rowLocks: {}, requests: [] }
+  return { now: 0, redisUp: true, seats, redisLocks: {}, rowLocks: {}, requests: [] }
 }
 
 /** Mirrors Seat.IsLocked: a pending seat only counts while its time is left. */
@@ -94,7 +87,6 @@ export function startRace(state: DemoState, seatId: string, order: SessionId[]):
   if (isRacing(state) || !state.seats[seatId]) return state
   return {
     ...state,
-    tick: 0,
     requests: order.map((session) => ({
       session,
       seatId,
@@ -132,7 +124,6 @@ export function advance(state: DemoState): DemoState {
   if (!isRacing(state)) return state
   const draft: DemoState = {
     ...state,
-    tick: state.tick + 1,
     seats: { ...state.seats },
     redisLocks: { ...state.redisLocks },
     rowLocks: { ...state.rowLocks },
@@ -144,12 +135,12 @@ export function advance(state: DemoState): DemoState {
   return draft
 }
 
-function record(state: DemoState, request: SeatRequest, key: StepKey, status: StepStatus, detail: string) {
+function record(request: SeatRequest, key: StepKey, status: StepStatus, detail: string) {
   const last = request.steps[request.steps.length - 1]
   if (last?.key === key) {
-    request.steps[request.steps.length - 1] = { ...last, status, detail, end: state.tick }
+    request.steps[request.steps.length - 1] = { key, status, detail }
   } else {
-    request.steps.push({ key, status, detail, start: state.tick, end: state.tick })
+    request.steps.push({ key, status, detail })
   }
 }
 
@@ -160,19 +151,19 @@ function runStep(state: DemoState, request: SeatRequest) {
   switch (request.next) {
     case "redis": {
       if (!state.redisUp) {
-        record(state, request, "redis", "skipped", "Redis is down, so rely on the database")
+        record(request, "redis", "skipped", "Redis is down, so rely on the database")
         request.next = "row"
         return
       }
       if (state.redisLocks[seatId]) {
-        record(state, request, "redis", "rejected", "Someone else already holds this seat")
+        record(request, "redis", "rejected", "Someone else already holds this seat")
         request.next = null
         request.outcome = "locked"
         return
       }
       state.redisLocks[seatId] = { session, expiresAt: state.now + LOCK_TTL_MS }
       request.holdsRedisLock = true
-      record(state, request, "redis", "ok", "Got the lock for 5 minutes")
+      record(request, "redis", "ok", "Got the lock for 5 minutes")
       request.next = "row"
       return
     }
@@ -180,34 +171,34 @@ function runStep(state: DemoState, request: SeatRequest) {
     case "row": {
       const holder = state.rowLocks[seatId]
       if (holder && holder !== session) {
-        record(state, request, "row", "waiting", `Waiting for User ${holder} to finish`)
+        record(request, "row", "waiting", `Waiting for person ${holder} to finish`)
         return
       }
       state.rowLocks[seatId] = session
       const waited = request.steps[request.steps.length - 1]?.key === "row"
-      record(state, request, "row", "ok", waited ? "Got the row after waiting" : "Got the row")
+      record(request, "row", "ok", waited ? "Got the row after waiting" : "Got the row")
       request.next = "check"
       return
     }
 
     case "check": {
       if (seat.status === "booked") {
-        record(state, request, "check", "rejected", "Already booked")
+        record(request, "check", "rejected", "Already booked")
         fail(state, request, "booked")
         return
       }
       if (isHeld(seat, state.now) && seat.lockedBy !== session) {
-        record(state, request, "check", "rejected", `Held by User ${seat.lockedBy}`)
+        record(request, "check", "rejected", `Held by person ${seat.lockedBy}`)
         fail(state, request, "locked")
         return
       }
-      record(state, request, "check", "ok", "Seat is free")
+      record(request, "check", "ok", "Seat is free")
       request.next = "write"
       return
     }
 
     case "write": {
-      record(state, request, "write", "ok", "Seat pending, reservation created")
+      record(request, "write", "ok", "Seat pending, reservation created")
       request.next = "finish"
       return
     }
@@ -221,7 +212,7 @@ function runStep(state: DemoState, request: SeatRequest) {
         lockedUntil: state.now + LOCK_TTL_MS,
       }
       delete state.rowLocks[seatId]
-      record(state, request, "finish", "ok", "Committed")
+      record(request, "finish", "ok", "Committed")
       request.next = null
       request.outcome = "reserved"
       return

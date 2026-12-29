@@ -1,16 +1,12 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { Code, ProjectPage, Section } from "@/components/project-page"
 import { SeatDemo } from "@/components/seat-demo"
+import { pageMetadata } from "@/lib/metadata"
 import { links } from "@/lib/site"
 
 const intro = "A concert booking API in Go. When two people tap the same seat, only one of them gets it."
 
-export const metadata: Metadata = {
-  title: "Ticket Reservation",
-  description: intro,
-  alternates: { canonical: "/projects/ticket-reservation" },
-}
+export const metadata = pageMetadata("/projects/ticket-reservation", "Ticket Reservation", intro)
 
 const rules = [
   { title: "Redis answers first", text: "The first request locks the seat for five minutes. Anyone after that gets a quick no." },

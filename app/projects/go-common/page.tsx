@@ -1,17 +1,13 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { LogViewer } from "@/components/log-viewer"
 import { Code, ProjectPage, Section } from "@/components/project-page"
 import { TraceViewer } from "@/components/trace-viewer"
+import { pageMetadata } from "@/lib/metadata"
 import { links } from "@/lib/site"
 
 const intro = "The parts every Go backend needs, ready to use. So a new service can start with its actual feature."
 
-export const metadata: Metadata = {
-  title: "go-common",
-  description: intro,
-  alternates: { canonical: "/projects/go-common" },
-}
+export const metadata = pageMetadata("/projects/go-common", "go-common", intro)
 
 const packages = [
   ["trace", "Follow one request through every service"],

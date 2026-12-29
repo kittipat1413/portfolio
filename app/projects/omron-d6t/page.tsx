@@ -1,18 +1,14 @@
-import type { Metadata } from "next"
 import { Chain, Code, ProjectPage, Section } from "@/components/project-page"
 import { TemperatureCheck } from "@/components/temperature-check"
 import { D6tSensor, Database, RaspberryPi } from "@/components/visuals/hardware"
 import { ThermalPerson } from "@/components/visuals/thermal-person"
+import { pageMetadata } from "@/lib/metadata"
 import { repo } from "@/lib/site"
 import { bodyTemperature, readings } from "@/lib/thermal"
 
 const intro = "A C and Python library that reads body temperature without touch, written during the COVID-19 pandemic."
 
-export const metadata: Metadata = {
-  title: "Omron D6T",
-  description: intro,
-  alternates: { canonical: "/projects/omron-d6t" },
-}
+export const metadata = pageMetadata("/projects/omron-d6t", "Omron D6T", intro)
 
 export default function OmronPage() {
   return (

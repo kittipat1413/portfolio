@@ -56,18 +56,16 @@ export function ProjectPage({
 }
 
 export function Section({
-  id,
   title,
   text,
   children,
 }: {
-  id?: string
   title: string
   text?: React.ReactNode
   children?: React.ReactNode
 }) {
   return (
-    <section id={id} className="page py-14 sm:py-20">
+    <section className="page py-14 sm:py-20">
       <h2 className="headline max-w-3xl">{title}</h2>
       {text && (
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">{text}</p>
@@ -98,7 +96,7 @@ export function Chain({
   return (
     <ol className="tile flex flex-col px-6 py-10 lg:flex-row lg:px-10 lg:py-16">
       {parts.map((p) => (
-        <li key={p.name} className={cn("flex flex-col lg:flex-row", p.link && "lg:flex-[1.8]", !p.link && "lg:flex-1")}>
+        <li key={p.name} className={cn("flex flex-col lg:flex-row", p.link ? "lg:flex-[1.8]" : "lg:flex-1")}>
           <div className="grid grid-cols-[6.5rem_1fr] items-center gap-x-5 lg:flex lg:flex-1 lg:flex-col lg:items-center lg:text-center">
             <div className="flex h-24 items-center justify-center drop-shadow-xl lg:h-36 [&>svg]:max-h-full [&>svg]:w-full">
               {p.art}

@@ -25,7 +25,7 @@ export const links = {
     "https://github.com/kittipat1413/ticket-reservation/blob/main/internal/usecase/seat/reserve_seat.go",
 }
 
-export type Job = {
+type Job = {
   id: string
   role: string
   company: string
@@ -239,7 +239,7 @@ export const repo = (name: string) => `https://github.com/kittipat1413/${name}`
 
 export type Post = { title: string; url: string; date?: string }
 /** `art` is the small drawing on the card. */
-export type FeaturedPost = Post & { art: PostArtName }
+type FeaturedPost = Post & { art: PostArtName }
 
 const dev = (slug: string) => `https://dev.to/kittipat1413/${slug}`
 

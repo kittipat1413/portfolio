@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Check, TriangleAlert } from "lucide-react"
-import { Range } from "@/components/modbus-builder"
+import { Range } from "@/components/range"
 import { ThermalPerson } from "@/components/visuals/thermal-person"
 import { bodyTemperature } from "@/lib/thermal"
 

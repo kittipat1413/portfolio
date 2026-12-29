@@ -81,7 +81,7 @@ export const jobs: Job[] = [
       "Set up uptime monitoring so the team found outages before clients reported them.",
       "Designed a FHIR-compliant health information system and the backend for a patient survey on LINE.",
     ],
-    tech: ["Go", "Next.js", "MongoDB", "GCP", "Kubernetes", "ArgoCD", "Rancher", "Terraform", "Ansible", "Datadog"],
+    tech: ["Go", "Next.js", "MongoDB", "GCP", "Pub/Sub", "Kubernetes", "ArgoCD", "Rancher", "Terraform", "Ansible", "Datadog"],
   },
   {
     id: "prodigy9",
@@ -184,6 +184,7 @@ export const certificates = [
 export const skills = [
   { title: "Languages", items: "Go, Python, TypeScript, JavaScript, C, C++" },
   { title: "Databases", items: "PostgreSQL, MySQL, MongoDB, Firestore, Redis" },
+  { title: "Messaging", items: "RabbitMQ, Pub/Sub, MQTT" },
   { title: "Delivery", items: "Docker, Kubernetes, Terraform, Ansible, ArgoCD, Rancher, GitHub Actions, GitLab CI" },
   { title: "Observability", items: "OpenTelemetry, Datadog, Prometheus, Grafana, ELK" },
   { title: "Cloud", items: "GCP, AWS, DigitalOcean, Linode, Huawei Cloud" },

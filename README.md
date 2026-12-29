@@ -1,6 +1,6 @@
 # 🚀 Kittipat Poonyakariyakorn – Interactive Developer Portfolio
 
-Welcome to **my personal portfolio website**, built to showcase my experience, skills, and projects as a backend-focused software engineer. This site is fully responsive, animation-rich, and powered by modern web technologies like **Next.js**, **Tailwind CSS**, **Framer Motion**, **TypeScript**, and **ShadCN UI**.
+Welcome to **my personal portfolio website**, built to showcase my experience, skills, and projects as a backend-focused software engineer. Built with **Next.js**, **TypeScript** and **Tailwind CSS**.
 
 > 📌 **Inspired by**: [Folio-Motion by @aniruddhaadak80](https://github.com/aniruddhaadak80/folio-motion)
 
@@ -8,8 +8,25 @@ Welcome to **my personal portfolio website**, built to showcase my experience, s
 
 ## ✨ Features
 
-- **Animated Hero Section** – clean intro with motion and gradient effects.
-- **About Me** – background summary and high-level profile.
-- **Projects Showcase** – hoverable cards with modal popups for detailed descriptions.
-- **Certificates Section** – highlights professional certifications with issuer info and badge.
-- **Work Experience** – visually modern timeline and formal career cards.
+- **Projects you can try** – every project has its own page:
+  - Ticket Reservation: two phones race for one seat. A browser simulation of the locking in [ticket-reservation](https://github.com/kittipat1413/ticket-reservation), including what happens when Redis is down.
+  - go-common: tracing in Datadog, Uptrace and Jaeger, plus every package. The Datadog images are from the [Datadog documentation](https://github.com/DataDog/documentation), see `public/traces/datadog-license.txt`.
+  - ESP8266 Modbus: build a real Modbus request with sliders.
+  - Omron D6T: try the formula that turns skin temperature into body temperature.
+  - Social Media Analytics: explore when people engage on four platforms.
+- **Experience** on one timeline, with the details of each role below it.
+- **Writing** – selected articles by topic, plus the latest from DEV.to and Medium.
+- **Light and dark mode**, and a layout for phones, tablets and desktops.
+
+## 🛠️ Development
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
+npm test        # demo and article logic, needs Node 22.6 or newer
+```
+
+The site builds on Node 18 and 22. With Next.js 13.5.1, Node 23 stops without building anything.
+
+Text, jobs, certificates and article links live in `lib/site.ts`.

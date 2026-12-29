@@ -1,163 +1,112 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Menu, Moon, Sun } from "lucide-react"
+import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
-import { FaGithub } from "react-icons/fa"
+import { Menu, Moon, Sun, X } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 const navItems = [
-  { name: "Home", path: "/#home" },
-  { name: "About", path: "/#about" },
-  { name: "Projects", path: "/#projects" },
-  { name: "Certificates", path: "/#certificates" },
-  { name: "Experience", path: "/#experiences" },
-  { name: "Blog", path: "/#blog" },
+  { name: "Home", path: "/" },
+  { name: "Projects", path: "/projects" },
+  { name: "Experience", path: "/experience" },
+  { name: "Writing", path: "/writing" },
+  { name: "About", path: "/about" },
 ]
 
+const iconButton =
+  "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-foreground/10"
+
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  const [activeSection, setActiveSection] = useState("/#home")
+  const [open, setOpen] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
+  const pathname = usePathname()
 
-  const { theme, setTheme } = useTheme()
-
+  // The open menu covers the page, so the page behind it should not scroll.
   useEffect(() => {
-    setMounted(true)
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id")
-            if (id) {
-              setActiveSection(`/#${id}`)
-            }
-          }
-        })
-      },
-      {
-        rootMargin: "0px 0px -40% 0px", // adjust when to trigger
-        threshold: 0.15,
-      }
-    )
-
-    const sections = document.querySelectorAll("section[id]")
-    sections.forEach((section) => observer.observe(section))
-
+    document.body.style.overflow = open ? "hidden" : ""
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    const widen = () => window.innerWidth >= 768 && setOpen(false)
+    window.addEventListener("keydown", close)
+    window.addEventListener("resize", widen)
     return () => {
-      sections.forEach((section) => observer.unobserve(section))
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", close)
+      window.removeEventListener("resize", widen)
     }
-  }, [])
-
-  if (!mounted) return null
+  }, [open])
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-300",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      )}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
-          <Link href="https://github.com/kittipat1413/portfolio" className="hover:opacity-80 transition-opacity">
-            <FaGithub className="h-6 w-6 text-primary" />
+    <header className="sticky top-0 z-50 h-14">
+      <div className={cn("h-full backdrop-blur-xl", open ? "bg-background" : "bg-background/80")}>
+        <div className="page flex h-full items-center justify-between gap-6">
+          <Link href="/" className="py-2 text-lg font-semibold tracking-tight" onClick={() => setOpen(false)}>
+            Kittipat P.
           </Link>
-
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={cn(
-                  "relative text-sm font-medium transition-colors hover:text-primary",
-                  activeSection === item.path
-                    ? "text-primary"
-                    : "text-muted-foreground"
-                )}
-              >
-                {item.name}
-                {activeSection === item.path && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary"
-                  />
-                )}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center space-x-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Toggle theme"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          <div className="flex items-center gap-1">
+            <nav aria-label="Main" className="hidden items-center md:flex">
+              {navItems.map((item) => {
+                const active = item.path === "/" ? pathname === "/" : pathname.startsWith(item.path)
+                return (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "rounded-full px-4 py-2 text-[0.9375rem] transition-colors hover:text-foreground",
+                      active ? "font-medium text-foreground" : "text-foreground/75"
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              })}
+            </nav>
+            <button
+              type="button"
+              aria-label="Switch between light and dark"
+              className={iconButton}
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              <Sun className="hidden h-[1.15rem] w-[1.15rem] dark:block" aria-hidden />
+              <Moon className="h-[1.15rem] w-[1.15rem] dark:hidden" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className={cn(iconButton, "-mr-2 md:hidden")}
+              onClick={() => setOpen(!open)}
             >
-              <Menu className="h-5 w-5" />
-            </Button>
+              {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+            </button>
           </div>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{
-          opacity: isMobileMenuOpen ? 1 : 0,
-          y: isMobileMenuOpen ? 0 : -20,
-        }}
-        className={cn(
-          "absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-md shadow-lg md:hidden",
-          !isMobileMenuOpen && "hidden"
-        )}
+      <nav
+        id="mobile-menu"
+        aria-label="Main"
+        hidden={!open}
+        className="fixed inset-x-0 bottom-0 top-14 bg-background md:hidden"
       >
-        <div className="container mx-auto px-4 py-4">
+        <div className="page grid gap-1 pt-6">
           {navItems.map((item) => (
             <Link
               key={item.path}
               href={item.path}
-              className={cn(
-                "block py-2 text-sm font-medium transition-colors hover:text-primary",
-                activeSection === item.path
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              )}
-              onClick={() => setIsMobileMenuOpen(false)}
+              className="py-3 text-3xl font-semibold tracking-tight"
+              onClick={() => setOpen(false)}
             >
               {item.name}
             </Link>
           ))}
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="py-3 text-3xl font-semibold tracking-tight">
+            Resume
+          </a>
         </div>
-      </motion.div>
-    </motion.nav>
+      </nav>
+    </header>
   )
 }

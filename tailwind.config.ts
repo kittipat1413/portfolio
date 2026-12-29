@@ -9,6 +9,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        // San Francisco on Apple devices, Inter everywhere else.
+        sans: ['-apple-system', 'BlinkMacSystemFont', 'var(--font-inter)', 'Segoe UI', 'Noto Sans Thai', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':
@@ -49,6 +54,10 @@ const config: Config = {
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
+        },
+        'user-b': {
+          DEFAULT: 'hsl(var(--user-b))',
+          foreground: 'hsl(var(--user-b-foreground))',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

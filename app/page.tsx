@@ -5,6 +5,7 @@ import { Certificates } from "@/components/certificates"
 import { FeaturedPosts } from "@/components/featured-posts"
 import { Hero } from "@/components/hero"
 import { ProjectTiles } from "@/components/project-tiles"
+import { StructuredData } from "@/components/structured-data"
 import { Timeline } from "@/components/timeline"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
@@ -12,6 +13,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } }
 export default function Home() {
   return (
     <>
+      <StructuredData page="home" />
       <Hero />
 
       <section aria-labelledby="experience" className="page py-24 sm:py-32">

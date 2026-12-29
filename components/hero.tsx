@@ -10,7 +10,7 @@ export function Hero() {
           <source media="(max-width: 767px)" srcSet="/hero-small.jpg" />
           <img
             src="/hero.jpg"
-            alt="Kittipat by a lake in Japan, with Mount Fuji behind"
+            alt="Kittipat Poonyakariyakorn by a lake in Japan, with Mount Fuji behind"
             width={2200}
             height={1980}
             className="hero-photo h-full w-full object-cover object-[72%_20%] side:object-[50%_4%]"

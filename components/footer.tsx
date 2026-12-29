@@ -17,12 +17,9 @@ export function Footer() {
         <p className="mx-auto mt-4 max-w-md text-xl leading-snug text-muted-foreground">
           About a role, a project, or something you are stuck on.
         </p>
-        <p className="mt-8 flex flex-wrap justify-center gap-3">
+        <p className="mt-8">
           <a href={`mailto:${site.email}`} className="btn btn-primary">
             Email me
-          </a>
-          <a href={site.phone.href} className="btn btn-soft">
-            {site.phone.label}
           </a>
         </p>
       </div>

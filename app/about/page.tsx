@@ -1,14 +1,11 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Certificates } from "@/components/certificates"
+import { StructuredData } from "@/components/structured-data"
 import { pageMetadata } from "@/lib/metadata"
-import { skills } from "@/lib/site"
+import { site, skills } from "@/lib/site"
 
-export const metadata = pageMetadata(
-  "/about",
-  "About",
-  "Kittipat is a lead engineer in Bangkok who designs backend systems in Go for investments, payments and healthcare, and leads a squad."
-)
+export const metadata = pageMetadata("/about", "About", site.bio)
 
 /** I started in July 2018. */
 const years = Math.floor((Date.now() - Date.UTC(2018, 6)) / (365.25 * 24 * 60 * 60 * 1000))
@@ -42,13 +39,14 @@ const strengths = [
 export default function AboutPage() {
   return (
     <div className="page pb-28 pt-16 sm:pb-40 sm:pt-24">
+      <StructuredData page="about" />
       <div className="grid gap-12 lg:grid-cols-[1fr_26rem] lg:items-center lg:gap-20">
         <div>
           <h1 className="display">About me</h1>
           <div className="mt-8 max-w-2xl space-y-5 text-xl leading-relaxed">
             <p>
-              I’m Kittipat, a lead engineer in Bangkok. I design backend systems in Go for products where mistakes are
-              expensive: investments, payments and healthcare.
+              I’m {site.name}, a lead engineer in Bangkok. I design backend systems in Go for products where mistakes
+              are expensive: investments, payments and healthcare.
             </p>
             <p>
               Today I lead a squad. I set the technical direction, still write code, and push the people around me to take
@@ -67,7 +65,7 @@ export default function AboutPage() {
         </div>
         <Image
           src="/profile-portrait.jpg"
-          alt="Kittipat by a lake, with Mount Fuji behind"
+          alt="Kittipat Poonyakariyakorn by a lake, with Mount Fuji behind"
           width={640}
           height={800}
           priority

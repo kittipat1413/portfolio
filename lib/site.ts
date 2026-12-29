@@ -6,8 +6,8 @@ export const site = {
   title: "Kittipat Poonyakariyakorn, lead engineer",
   description:
     "Lead engineer in Bangkok. I build backend systems and help the people around me grow. See my projects, including a seat booking race you can play.",
+  bio: "Kittipat Poonyakariyakorn is a lead engineer in Bangkok who designs backend systems in Go for investments, payments and healthcare, and leads a squad.",
   email: "k.poonyakariyakorn@gmail.com",
-  phone: { label: "+66 83 715 6261", href: "tel:+66837156261" },
 }
 
 export const links = {

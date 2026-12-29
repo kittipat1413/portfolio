@@ -5,6 +5,10 @@ const config: Config = {
   content: ['./components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Room for the hero text beside the face: desktops, and smaller windows that are wider than tall
+        side: { raw: '(min-width: 1024px), (min-width: 768px) and (min-aspect-ratio: 11 / 10)' },
+      },
       fontFamily: {
         // San Francisco on Apple devices, Inter everywhere else.
         sans: ['-apple-system', 'BlinkMacSystemFont', 'var(--font-inter)', 'Segoe UI', 'Noto Sans Thai', 'sans-serif'],

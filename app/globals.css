@@ -216,10 +216,60 @@
   }
 }
 
-@media (max-width: 767px) {
+/* Phones and upright tablets: text above, photo below. */
+.hero {
+  --hero-height: max(46rem, min(100svh, 52rem));
+  height: var(--hero-height);
+}
+
+.hero-frame {
+  width: 100%;
+  height: min(68%, 100% - 17rem);
+}
+
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --hero-height: max(46rem, min(100svh, 60rem));
+  }
+}
+
+/* Text beside the face. The hero grows with the screen, and the photo is never wider than 2.42 times its height, so the
+   face is not cut off. */
+@media screen(side) {
+  .hero {
+    --hero-height: max(40rem, min(100svh, max(52rem, 43vw)));
+  }
+
+  .hero-frame {
+    width: min(100%, calc(var(--hero-height) * 2.42));
+    height: 100%;
+  }
+
   .hero-photo {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Wider than the photo: a blurred copy fills the sides and the photo fades into it. */
+@media (min-width: 1024px) and (min-aspect-ratio: 12 / 5) {
+  .hero {
+    --hero-fade: clamp(0px, 100vw - var(--hero-height) * 2.42, 18rem);
+  }
+
+  .hero-backdrop {
+    background: url("/hero-small.jpg") 50% 12% / cover;
+    filter: blur(40px);
+  }
+
+  .hero-frame {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent);
   }
 }
 

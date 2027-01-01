@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils"
 
 const navItems = [
   { name: "Home", path: "/" },
-  { name: "Projects", path: "/projects" },
-  { name: "Experience", path: "/experience" },
-  { name: "Writing", path: "/writing" },
   { name: "About", path: "/about" },
+  { name: "Experience", path: "/experience" },
+  { name: "Projects", path: "/projects" },
+  { name: "Writing", path: "/writing" },
 ]
 
 const iconButton =

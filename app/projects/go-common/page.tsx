@@ -138,14 +138,14 @@ result, err := trace.TraceFunc(ctx, tracer, func(ctx context.Context) (string, e
       </Section>
 
       <Section
-        title="See it in a real project."
+        title="See it all working together."
         text={
           <>
             <Link href="/projects/ticket-reservation" className="text-link">
               Ticket Reservation
             </Link>{" "}
-            uses go-common in every layer. The library itself is at version 0.22.0, with 90.8% test coverage and an MIT
-            licence.
+            is an example service I wrote to show how go-common fits into clean architecture. It uses 9 of the 12 packages.
+            The library itself is at version 0.22.0, with 90.8% test coverage and an MIT licence.
           </>
         }
       />

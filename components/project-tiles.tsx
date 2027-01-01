@@ -4,7 +4,7 @@ import { Esp8266, PowerMeter } from "@/components/visuals/hardware"
 import { Heatmap } from "@/components/visuals/heatmap"
 import { SeatPhone } from "@/components/visuals/phone"
 import { ThermalPerson } from "@/components/visuals/thermal-person"
-import { TraceBars } from "@/components/visuals/trace-bars"
+import { Toolkit } from "@/components/visuals/toolkit"
 import { advance, createState, isRacing, startRace } from "@/lib/seat-demo"
 import { phoneStatus } from "@/lib/seat-status"
 import { projects, type ProjectSlug } from "@/lib/site"
@@ -18,13 +18,13 @@ function finishedRace() {
 const race = finishedRace()
 
 const art: Record<ProjectSlug, React.ReactNode> = {
+  "go-common": <Toolkit />,
   "ticket-reservation": (
-    <div className="flex justify-center gap-4 sm:gap-10" aria-hidden>
-      <SeatPhone small user="A" state={race} status={phoneStatus(race, "A")} className="w-[10.5rem] sm:w-[15rem]" />
-      <SeatPhone small user="B" state={race} status={phoneStatus(race, "B")} className="mt-10 w-[10.5rem] sm:w-[15rem]" />
+    <div className="flex h-full items-start justify-center gap-4 sm:gap-6" aria-hidden>
+      <SeatPhone small user="A" state={race} status={phoneStatus(race, "A")} className="w-[10rem] sm:w-[11.5rem] md:w-[9.25rem] lg:w-[11.5rem]" />
+      <SeatPhone small user="B" state={race} status={phoneStatus(race, "B")} className="mt-8 w-[10rem] sm:w-[11.5rem] md:w-[9.25rem] lg:w-[11.5rem]" />
     </div>
   ),
-  "go-common": <TraceBars className="mx-auto w-[86%] max-w-md pb-14" />,
   "esp8266-modbus": (
     <div className="relative mx-auto h-full w-full max-w-md">
       <PowerMeter className="absolute bottom-10 left-[6%] w-[50%] drop-shadow-2xl" />
@@ -36,8 +36,8 @@ const art: Record<ProjectSlug, React.ReactNode> = {
 }
 
 const surface: Record<ProjectSlug, string> = {
-  "ticket-reservation": "bg-gradient-to-b from-[#ffe9d6] to-[#ffc9a3] text-[#1d1d1f] md:col-span-2",
-  "go-common": "bg-[#0f2426] text-white",
+  "go-common": "bg-[#0f2426] text-white md:col-span-2",
+  "ticket-reservation": "bg-gradient-to-b from-[#ffe9d6] to-[#ffc9a3] text-[#1d1d1f]",
   "esp8266-modbus": "",
   "omron-d6t": "bg-[#0d0726] text-white",
   "social-media-analytics": "",
@@ -47,9 +47,9 @@ export function ProjectTiles({ heading: Heading = "h3" }: { heading?: "h2" | "h3
   return (
     <ul className="grid gap-5 md:grid-cols-2">
       {projects.map((p) => {
-        const wide = p.slug === "ticket-reservation"
+        const wide = p.slug === "go-common"
         return (
-          <li key={p.slug} className={cn("tile rise group flex flex-col", surface[p.slug], wide ? "h-[39rem] sm:h-[48rem]" : "h-[34rem]")}>
+          <li key={p.slug} className={cn("tile rise group flex flex-col", surface[p.slug], !wide && "h-[34rem]")}>
             <div className="relative z-10 px-6 pt-11 text-center">
               <Heading className={wide ? "headline" : "text-[2rem] sm:text-4xl"}>
                 <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
@@ -65,7 +65,7 @@ export function ProjectTiles({ heading: Heading = "h3" }: { heading?: "h2" | "h3
             <div
               className={cn(
                 "pointer-events-none min-h-0 flex-1 transition-transform duration-700 ease-out group-hover:scale-[1.025]",
-                wide ? "pt-9" : "mt-6 flex flex-col justify-end"
+                wide ? "pt-9 sm:pt-12" : "mt-6 flex flex-col justify-end"
               )}
             >
               {art[p.slug]}

@@ -34,14 +34,14 @@ const views: View[] = [
   },
   {
     tab: "Uptrace",
-    text: "Ticket Reservation creating a concert. Opening the database connection took 13.2 of the 21.4 ms.",
+    text: "The example service, Ticket Reservation, creating a concert. Opening the database connection took 13.2 of the 21.4 ms.",
     image: { src: "/traces/uptrace.png", width: 1839, height: 250 },
     alt: "Uptrace view with four steps, the longest is db.Connect at 13.2 ms",
     guide: guide("uptrace"),
   },
   {
     tab: "Jaeger",
-    text: "The same project on a laptop, no account needed. Listing concerts runs two queries, one after the other.",
+    text: "The same example on a laptop, no account needed. Listing concerts runs two queries, one after the other.",
     image: { src: "/traces/jaeger.png", width: 1237, height: 116 },
     alt: "Jaeger view with two database queries of 5.91 ms and 3.58 ms",
     guide: guide("jaeger"),

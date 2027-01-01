@@ -9,8 +9,8 @@ Welcome to **my personal portfolio website**, built to showcase my experience, s
 ## ✨ Features
 
 - **Projects you can try** – every project has its own page:
-  - Ticket Reservation: two phones race for one seat. A browser simulation of the locking in [ticket-reservation](https://github.com/kittipat1413/ticket-reservation), including what happens when Redis is down.
   - go-common: tracing in Datadog, Uptrace and Jaeger, plus every package. The Datadog images are from the [Datadog documentation](https://github.com/DataDog/documentation), see `public/traces/datadog-license.txt`.
+  - Ticket Reservation: an example service that shows go-common in a clean architecture. Two phones race for one seat, a browser simulation of the locking in [ticket-reservation](https://github.com/kittipat1413/ticket-reservation), including what happens when Redis is down.
   - ESP8266 Modbus: build a real Modbus request with sliders.
   - Omron D6T: try the formula that turns skin temperature into body temperature.
   - Social Media Analytics: explore when people engage on four platforms.

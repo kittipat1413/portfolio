@@ -178,11 +178,11 @@ function summary(state: DemoState): string {
 
   const winner = requests.find((r) => r.outcome === "reserved")
   if (winner) {
-    if (!isHeld(seat, now)) return `Nobody paid in time, so ${seat.id} is back on sale.`
+    if (!isHeld(seat, now)) return `The hold ran out, so ${seat.id} is free again.`
     const loser = requests.find((r) => r !== winner)!
     const stoppedBy = loser.steps[loser.steps.length - 1].key === "redis" ? "Redis" : "the database"
     return `${winner.session} got ${seat.id}. ${loser.session} was stopped by ${stoppedBy}.`
   }
   if (seat.status === "booked") return `${seat.id} is already sold, so both get a no.`
-  return isHeld(seat, now) ? `${seat.lockedBy} is still holding ${seat.id}, so both get a no.` : `${seat.id} is back on sale.`
+  return isHeld(seat, now) ? `${seat.lockedBy} is still holding ${seat.id}, so both get a no.` : `${seat.id} is free again.`
 }

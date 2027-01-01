@@ -5,7 +5,7 @@ export const site = {
   name: "Kittipat Poonyakariyakorn",
   title: "Kittipat Poonyakariyakorn, lead engineer",
   description:
-    "Lead engineer in Bangkok. I build backend systems and help the people around me grow. See my projects, including a seat booking race you can play.",
+    "Lead engineer in Bangkok. I build backend systems and help the people around me grow. Creator of go-common, an open source toolkit for Go services.",
   bio: "Kittipat Poonyakariyakorn is a lead engineer in Bangkok who designs backend systems in Go for investments, payments and healthcare, and leads a squad.",
   email: "k.poonyakariyakorn@gmail.com",
 }
@@ -199,18 +199,18 @@ export type ProjectSlug =
 
 export const projects: { slug: ProjectSlug; title: string; text: string; action: string; tech: string }[] = [
   {
-    slug: "ticket-reservation",
-    title: "Ticket Reservation",
-    text: "Two people tap the same seat. Only one gets it.",
-    action: "Play the demo",
-    tech: "Go, PostgreSQL, Redis",
-  },
-  {
     slug: "go-common",
     title: "go-common",
     text: "The Go toolkit behind my backend services.",
     action: "See it at work",
     tech: "Tracing, logging, errors, retries, locks, caching and more",
+  },
+  {
+    slug: "ticket-reservation",
+    title: "Ticket Reservation",
+    text: "An example service: clean architecture, built with go-common.",
+    action: "See how it fits together",
+    tech: "Example project in Go, with PostgreSQL and Redis",
   },
   {
     slug: "esp8266-modbus",

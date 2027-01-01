@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata"
 export const metadata = pageMetadata(
   "/projects",
   "Projects",
-  "Backend systems in Go and hardware projects by Kittipat, with demos you can play."
+  "go-common, an open source toolkit for Go services, plus an example service, hardware and data projects by Kittipat."
 )
 
 export default function ProjectsPage() {

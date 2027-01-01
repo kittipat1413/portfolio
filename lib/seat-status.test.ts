@@ -11,7 +11,7 @@ function race(seat: string) {
 
 test("one phone wins and the other is told so", () => {
   const s = race("B5")
-  assert.deepEqual(phoneStatus(s, "B"), { title: "B5 is yours", detail: "Pay within 5:00", tone: "won" })
+  assert.deepEqual(phoneStatus(s, "B"), { title: "B5 is yours", detail: "Held for 5:00", tone: "won" })
   assert.equal(phoneStatus(s, "A").title, "B5 was just taken")
 })
 

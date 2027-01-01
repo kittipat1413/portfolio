@@ -12,7 +12,7 @@ export function phoneStatus(state: DemoState, user: SessionId): PhoneStatus {
   if (seat.status === "booked") return { title: `${seat.id} is sold`, detail: "Try another seat", tone: "lost" }
   if (!isHeld(seat, state.now)) return { title: `${seat.id} is free again`, detail: "Tap any seat", tone: "idle" }
   if (seat.lockedBy === user) {
-    return { title: `${seat.id} is yours`, detail: `Pay within ${formatCountdown(seat.lockedUntil! - state.now)}`, tone: "won" }
+    return { title: `${seat.id} is yours`, detail: `Held for ${formatCountdown(seat.lockedUntil! - state.now)}`, tone: "won" }
   }
   return { title: `${seat.id} was just taken`, detail: "Try another seat", tone: "lost" }
 }

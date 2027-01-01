@@ -29,8 +29,10 @@ type Job = {
   id: string
   role: string
   company: string
+  /** The name that fits on the timeline. */
+  short: string
   period: string
-  /** Decimal years, used to place the bar on the timeline. No end means today. */
+  /** Decimal years, used to size the job on the timeline. No end means today. */
   start: number
   end?: number
   summary: string
@@ -44,6 +46,7 @@ export const jobs: Job[] = [
     id: "kkps",
     role: "Software Engineer, Squad Lead",
     company: "Kiatnakin Phatra Securities",
+    short: "Kiatnakin Phatra",
     period: "Sep 2024 – Present",
     start: 2024 + 8 / 12,
     summary: "I lead the squad behind customer onboarding and customer data for investment platforms.",
@@ -65,6 +68,7 @@ export const jobs: Job[] = [
     id: "senestia",
     role: "Software Engineer",
     company: "Senestia",
+    short: "Senestia",
     period: "Apr 2023 – Aug 2024",
     start: 2023 + 3 / 12,
     end: 2024 + 8 / 12,
@@ -87,6 +91,7 @@ export const jobs: Job[] = [
     id: "prodigy9",
     role: "Software Engineer",
     company: "Prodigy9",
+    short: "Prodigy9",
     period: "Jul 2021 – Apr 2023",
     start: 2021 + 6 / 12,
     end: 2023 + 3 / 12,
@@ -102,6 +107,7 @@ export const jobs: Job[] = [
     id: "ais",
     role: "Cloud Engineer",
     company: "Advanced Info Service (AIS)",
+    short: "AIS",
     period: "Jul 2020 – Jul 2021",
     start: 2020 + 6 / 12,
     end: 2021 + 6 / 12,
@@ -116,6 +122,7 @@ export const jobs: Job[] = [
     id: "inet",
     role: "IoT Software Engineer",
     company: "Internet Thailand (INET)",
+    short: "INET",
     period: "Jul 2018 – Jul 2020",
     start: 2018 + 6 / 12,
     end: 2020 + 6 / 12,
